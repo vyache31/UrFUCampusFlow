@@ -31,6 +31,19 @@
   flex: 1;
 }
 
+.teams-teamproject-button {
+  padding: 10px 18px;
+  border: 1px solid #4e85fc;
+  border-radius: 25px;
+  background: #fff;
+  color: #3563c6;
+  font: inherit;
+  cursor: pointer;
+}
+
+.teams-teamproject-button:hover { background: #edf2ff; }
+.teams-teamproject-button:focus-visible { outline: 2px solid #202024; outline-offset: 3px; }
+
 .empty-teams {
   text-align: center;
   padding: 40px;

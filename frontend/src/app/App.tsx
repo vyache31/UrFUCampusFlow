@@ -19,6 +19,7 @@ import SSOPage from '../pages/Login/SSOPage';
 import TeamCaseHistoryPage from '../pages/Teams/TeamCaseHistoryPage';
 import MeetingViewPage from '../pages/Teams/MeetingViewPage';
 import MeetingsHistoryPage from '../pages/Teams/MeetingsHistoryPage';
+import TeamProjectPage from '../pages/TeamProject/TeamProjectPage';
 
 interface AppRoute {
   path: string;
@@ -35,6 +36,7 @@ const ROUTES: AppRoute[] = [
   { path: '/cases/:id/comments', element: <CaseCommentsPage /> },
   { path: '/report', element: <ReportPage /> },
   { path: '/teams', element: <TeamsPage /> },
+  { path: '/teamproject', element: <TeamProjectPage /> },
   { path: '/meetings', element: <MeetingsHistoryPage /> },
   { path: '/teams/create', element: <TeamCreatePage /> },
   { path: '/teams/:id', element: <TeamViewPage /> },

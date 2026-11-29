@@ -50,3 +50,6 @@ backend/infrastructure/security/certs/
 backend/auth/certs/
 
 AGENTS.md
+
+# Codex files and artifacts
+/output
