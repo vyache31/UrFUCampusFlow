@@ -122,6 +122,9 @@ const TeamsPage = () => {
         <div className="teams-filters-header">
           <div className="teams-filters-left">
             <TeamStatusFilter currentStatus={statusFilter} onStatusChange={setStatusFilter} />
+            <button className="teams-teamproject-button" onClick={() => navigate('/teamproject')}>
+              Загрузить из TeamProject
+            </button>
           </div>
           <TeamBulkActionsBar
             selectedCount={selectedTeamIds.length}
