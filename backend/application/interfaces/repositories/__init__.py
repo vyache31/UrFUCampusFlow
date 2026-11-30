@@ -1,4 +1,5 @@
 from .bot_repository_protocol import BotRepositoryProtocol
+from .interview_notification_tasks_repository_protocol import InterviewNotificationTasksRepositoryProtocol
 from .case_repository_protocol import CaseRepositoryProtocol
 from .case_semesters_repository_protocol import CaseSemestersRepositoryProtocol
 from .case_status_repository_protocol import CaseStatusRepositoryProtocol

@@ -1,4 +1,5 @@
 from .bot_repository import BotRepository
+from .interview_notification_tasks_repository import InterviewNotificationTasksRepository
 from .case_repository import CaseRepository
 from .case_semesters_repository import CaseSemestersRepository
 from .case_status_repository import CaseStatusRepository
@@ -24,6 +25,7 @@ from .user_repository import UserRepository
 
 __all__ = [
     "BotRepository",
+    "InterviewNotificationTasksRepository",
     "CaseRepository",
     "CaseSemestersRepository",
     "CaseStatusRepository",

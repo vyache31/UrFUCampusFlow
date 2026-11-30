@@ -2,6 +2,7 @@ from .bot import (
     BotCases,
     BotMode,
     InterviewCurators,
+    InterviewNotificationTasks,
     Interviews,
     InterviewStatuses,
     RecruitmentCurators,

@@ -24,6 +24,7 @@ from infrastructure.db.models.bot import (
     RecruitmentCurators,
     Interviews,
     InterviewCurators,
+    InterviewNotificationTasks
 )
 from presentation.api.schemas.bot_schemas import (
     BotCaseCreate,
@@ -364,6 +365,10 @@ class BotService:
                         raise ConfigurationError('Some curators do not have this interview in their Outlook Calendar.')
 
             new_interview_time = self._prepare_interview_interval(schema.date_time)
+            old_start_time = interview.date_time
+
+            if old_start_time == new_interview_time[0]:
+                return InterviewResponse.model_validate(interview)
 
             curator_ids = [curator.user_id for curator in interview.curators]
 
@@ -396,6 +401,23 @@ class BotService:
                         meeting_data=meeting_update,
                         access_token=access_token
                     )
+
+            now = datetime.now(UTC)
+
+
+            task = InterviewNotificationTasks(
+                id=str(uuid.uuid4()),
+                interview_id=interview.id,
+                chat_id=interview.tg_user_id,
+                old_start_at=old_start_time,
+                new_start_at=new_interview_time[0],
+                status='pending',
+                created_at=now,
+                attempts=0,
+                next_attempt_at=now
+            )
+
+            await uow.interview_notification_tasks_repository.create(task)
 
             response = InterviewResponse.model_validate(interview)
             await uow.commit()

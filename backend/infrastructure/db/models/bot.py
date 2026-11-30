@@ -1,5 +1,5 @@
 from sqlalchemy import (
-    String, ForeignKey, DateTime, UniqueConstraint
+    BigInteger, CheckConstraint, Index, String, ForeignKey, DateTime, UniqueConstraint
 )
 from datetime import datetime
 from typing import Optional
@@ -48,6 +48,32 @@ class InterviewCurators(Base):
 
     interview: Mapped["Interviews"] = relationship('Interviews', back_populates='curators')
     user = relationship('Users')
+
+
+class InterviewNotificationTasks(Base):
+    __tablename__ = 'interview_notification_tasks'
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('pending', 'completed', 'failed')",
+            name='ck_interview_notification_tasks_status',
+        ),
+        Index('ix_interview_notification_tasks_ready', 'status', 'next_attempt_at'),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    interview_id: Mapped[str] = mapped_column(
+        ForeignKey('interviews.id', ondelete='CASCADE'), index=True
+    )
+    chat_id: Mapped[int] = mapped_column(BigInteger)
+    old_start_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    new_start_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    status: Mapped[str] = mapped_column(default='pending')
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    attempts: Mapped[int] = mapped_column(default=0)
+    next_attempt_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    last_error: Mapped[str | None] = mapped_column(nullable=True)
+
 
 class BotMode(Base):
     __tablename__ = 'bot_mode'
