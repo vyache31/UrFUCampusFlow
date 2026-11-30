@@ -44,6 +44,8 @@ class InterviewCreate(BaseModel):
     team_name: str
     date_time: datetime
 
+class InterviewTimeUpdate(BaseModel):
+    date_time: datetime
 
 class InterviewConfirm(BaseModel):
     event_link: HttpUrl

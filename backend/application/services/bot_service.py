@@ -5,7 +5,7 @@ import logging
 import uuid
 
 import httpx
-from application.exceptions.base import ApplicationValidationError, ConfigurationError, ConflictError
+from application.exceptions.base import ApplicationValidationError, ConfigurationError, ConflictError, NotFoundError
 from application.exceptions.bot import (
     InterviewTimeConflictError,
     InvalidBotModeError,
@@ -35,6 +35,7 @@ from presentation.api.schemas.bot_schemas import (
     InterviewCreate,
     InterviewConfirm,
     InterviewResponse,
+    InterviewTimeUpdate
 )
 from aiogram.exceptions import TelegramAPIError
 
@@ -45,7 +46,7 @@ from application.services.const.interview_status_workflow import (
     INTERVIEW_STATUS_CONFIRMED,
     INTERVIEW_STATUS_IN_REVIEW,
 )
-from presentation.api.schemas.outlook_meetings import MeetingCreate
+from presentation.api.schemas.outlook_meetings import MeetingCreate, MeetingUpdate
 
 
 logger = logging.getLogger(__name__)
@@ -277,8 +278,12 @@ class BotService:
         interviews = await uow.bot_repository.get_interviews_by_curator_user_id(curator_user_id)
         blocking_statuses = {INTERVIEW_STATUS_IN_REVIEW, INTERVIEW_STATUS_CONFIRMED}
         intervals = []
+        excluded_event_ids = []
         for interview in interviews:
             if interview.id == exclude_interview_id:
+                for participant in interview.curators:
+                    if participant.user_id == curator_user_id and participant.outlook_event_id:
+                            excluded_event_ids.append(participant.outlook_event_id)
                 continue
             if interview.status.code not in blocking_statuses:
                 continue
@@ -292,7 +297,7 @@ class BotService:
             access_token=access_token,
         )
         for event in calendar_view['value']:
-            if event.get('isCancelled') or event.get('showAs') == 'free':
+            if event.get('isCancelled') or event.get('showAs') == 'free' or event.get('id') in excluded_event_ids:
                 continue
             intervals.append((
                 self._parse_calendar_datetime(event['start']),
@@ -339,6 +344,63 @@ class BotService:
             response = InterviewResponse.model_validate(interview)
             await uow.commit()
             return response
+
+    async def update_interview_time(self, interview_id: str, schema: InterviewTimeUpdate) -> InterviewResponse:
+        async with self.uow as uow:
+            interview = await uow.bot_repository.get_interview_by_id_to_update(interview_id)
+
+            if not interview:
+                raise NotFoundError(f'Interview with id {interview_id} not found.')
+
+            if interview.status.code not in {INTERVIEW_STATUS_IN_REVIEW, INTERVIEW_STATUS_CONFIRMED}:
+                raise ConflictError('You can not change cancelled interview\'s time.')
+
+            if not interview.curators:
+                raise ConfigurationError('This interview does not contain any curators.')
+
+            if interview.status.code == INTERVIEW_STATUS_CONFIRMED:
+                for participant in interview.curators:
+                    if not participant.outlook_event_id:
+                        raise ConfigurationError('Some curators do not have this interview in their Outlook Calendar.')
+
+            new_interview_time = self._prepare_interview_interval(schema.date_time)
+
+            curator_ids = [curator.user_id for curator in interview.curators]
+
+            await self._lock_curators(
+                uow=uow,
+                curator_ids=curator_ids
+            )
+
+            await self._check_curators_availability(
+                uow = uow,
+                curator_ids=curator_ids,
+                start_at=new_interview_time[0],
+                end_at=new_interview_time[1],
+                exclude_interview_id=interview.id
+            )
+
+            interview.date_time = new_interview_time[0]
+            interview.end_at = new_interview_time[1]
+
+            meeting_update = MeetingUpdate(
+                start_at=new_interview_time[0],
+                end_at=new_interview_time[1]
+            )
+
+            if interview.status.code == INTERVIEW_STATUS_CONFIRMED:
+                for participant in interview.curators:
+                    access_token = await self.oauth_service.get_actual_access_token(participant.user_id)
+                    await self.graph_client.update_meeting(
+                        event_id=participant.outlook_event_id,
+                        meeting_data=meeting_update,
+                        access_token=access_token
+                    )
+
+            response = InterviewResponse.model_validate(interview)
+            await uow.commit()
+
+        return response
 
     async def _transit_interview_status(
         self, uow: BotUow, interview_id: str, new_status_code: str

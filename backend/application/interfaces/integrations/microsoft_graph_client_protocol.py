@@ -1,9 +1,8 @@
 from typing import Protocol
-from datetime import datetime
 import httpx
 
 from presentation.api.schemas.meetings_series_schemas import MeetingsSeriesCreate
-from presentation.api.schemas.outlook_meetings import MeetingCreate
+from presentation.api.schemas.outlook_meetings import MeetingCreate, MeetingUpdate
 
 
 class MicrosoftGraphClientProtocol(Protocol):
@@ -15,12 +14,7 @@ class MicrosoftGraphClientProtocol(Protocol):
     async def update_meeting(
         self,
         event_id: str,
-        title: str,
-        notes: str | None,
-        start_at: datetime,
-        end_at: datetime,
-        location: str | None,
-        event_link: str | None,
+        meeting_data: MeetingUpdate,
         access_token: str,
     ) -> dict:
         ...

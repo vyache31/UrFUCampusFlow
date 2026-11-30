@@ -6,7 +6,8 @@ from presentation.api.schemas.meetings_series_schemas import (
     RangeType,
     Recurrence,
 )
-from presentation.api.schemas.outlook_meetings import MeetingCreate
+from application.exceptions.base import RequiredFieldError
+from presentation.api.schemas.outlook_meetings import MeetingCreate, MeetingUpdate
 
 
 class MicrosoftGraphMapper:
@@ -49,6 +50,38 @@ class MicrosoftGraphMapper:
             location=meeting_data.location,
             event_link=meeting_data.event_link,
         )
+
+    @staticmethod
+    def map_meeting_update(meeting_data: MeetingUpdate) -> dict:
+        changes = meeting_data.model_dump(exclude_unset=True)
+        data = {}
+
+        for field in ("title", "start_at", "end_at"):
+            if field in changes and changes[field] is None:
+                raise RequiredFieldError(f"{field} can not be empty")
+
+        if "title" in changes:
+            data["subject"] = meeting_data.title
+        if "notes" in changes:
+            data["body"] = {
+                "contentType": "HTML",
+                "content": meeting_data.notes or "",
+            }
+        for field, graph_field, value in (
+            ("start_at", "start", meeting_data.start_at),
+            ("end_at", "end", meeting_data.end_at),
+        ):
+            if field in changes and value is not None:
+                data[graph_field] = {
+                    "dateTime": value.isoformat(),
+                    "timeZone": "Ekaterinburg Standard Time",
+                }
+        if "location" in changes:
+            data["location"] = {"displayName": meeting_data.location or ""}
+        if "event_link" in changes and meeting_data.event_link is not None:
+            data["onlineMeetingUrl"] = meeting_data.event_link
+
+        return data
 
     @staticmethod
     def build_recurrence_pattern(recurrence: Recurrence) -> dict:

@@ -1,4 +1,3 @@
-from datetime import datetime
 from typing import NoReturn
 
 import httpx
@@ -6,7 +5,7 @@ import httpx
 from config import settings
 from infrastructure.integrations.microsoft_graph_mapper import MicrosoftGraphMapper
 from presentation.api.schemas.meetings_series_schemas import MeetingsSeriesCreate
-from presentation.api.schemas.outlook_meetings import MeetingCreate
+from presentation.api.schemas.outlook_meetings import MeetingCreate, MeetingUpdate
 
 
 class GraphClient:
@@ -49,17 +48,10 @@ class GraphClient:
     async def update_meeting(
         self,
         event_id: str,
-        title: str,
-        notes: str | None,
-        start_at: datetime,
-        end_at: datetime,
-        location: str | None,
-        event_link: str | None,
+        meeting_data: MeetingUpdate,
         access_token: str,
     ) -> dict:
-        event_info = self.mapper.build_event_data(
-            title, notes, start_at, end_at, location, event_link
-        )
+        event_info = self.mapper.map_meeting_update(meeting_data)
         return await self.update_event(event_id, event_info, access_token)
 
     async def create_series(

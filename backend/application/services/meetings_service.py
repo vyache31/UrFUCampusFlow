@@ -183,14 +183,12 @@ class MeetingsService:
             location = update_data.get("location", meeting.location)
             event_link = update_data.get("event_link") or meeting.event_link
             notes = update_data.get("notes", meeting.notes)
+            graph_update = meeting_data
+            if "event_link" in update_data:
+                graph_update = meeting_data.model_copy(update={"event_link": event_link})
             await self.graph_client.update_meeting(
                 event_id=meeting.outlook_event_id,
-                title=title,
-                notes=notes,
-                start_at=start_at,
-                end_at=end_at,
-                location=location,
-                event_link=event_link,
+                meeting_data=graph_update,
                 access_token=access_token,
             )
 
