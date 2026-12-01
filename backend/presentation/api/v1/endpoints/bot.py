@@ -11,6 +11,7 @@ from presentation.api.schemas.bot_schemas import (
     InterviewCreate,
     InterviewConfirm,
     InterviewResponse,
+    InterviewTimeUpdate,
     InterviewSlotResponse
 )
 from presentation.api.dependencies.bot_depends import get_bot_service
@@ -182,6 +183,19 @@ async def delete_interview(
     return {
         'status': 'deleted'
     }
+
+
+@router.patch('/interviews/{interview_id}/time', response_model=InterviewResponse)
+async def update_interview_time(
+    interview_id: str,
+    schema: InterviewTimeUpdate,
+    user=Depends(get_current_auth_user),
+    service: BotService = Depends(get_bot_service),
+):
+    try:
+        return await service.update_interview_time(interview_id, schema)
+    except httpx.HTTPError as err:
+        raise _outlook_error(err) from err
 
 
 @router.post('/interviews/{interview_id}/confirm', response_model=InterviewResponse)

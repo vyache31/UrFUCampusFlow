@@ -23,7 +23,8 @@ export interface BotInterview {
   tg_user_id: number;
   case_id: string;
   team_name: string;
-  date_time: string;
+  date_time: string | null;
+  status_code: 'IN_REVIEW' | 'CONFIRMED' | 'CANCELLED';
   created_at: string;
   case_title?: string;
 }
@@ -128,6 +129,11 @@ export const addBotInterview = async (data: {
   date_time: string;
 }): Promise<BotInterview> => {
   const response = await api.post('/bot/interviews', data);
+  return response.data;
+};
+
+export const updateBotInterviewTime = async (interviewId: string, dateTime: string): Promise<BotInterview> => {
+  const response = await api.patch(`/bot/interviews/${interviewId}/time`, { date_time: dateTime });
   return response.data;
 };
 

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { updateBotInterviewTime } from '../../services/bot';
 import Header from '../../components/common/Header/Header';
 import Breadcrumb from '../../components/common/Breadcrumb/Breadcrumb';
 import BotCaseCard from '../../components/cases/BotCaseCard/BotCaseCard';
@@ -77,7 +78,7 @@ const BotManagementPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const getErrorMessage = (error: unknown): string => {
-    if (axios.isAxiosError(error) && error.response?.data?.detail) {
+    if (axios.isAxiosError(error) && typeof error.response?.data?.detail === 'string') {
       return error.response.data.detail;
     }
     if (error instanceof Error) {
@@ -238,6 +239,26 @@ const BotManagementPage = () => {
     });
   };
 
+  const handleUpdateInterview = async (interviewId: string, dateTime: string): Promise<boolean> => {
+    if (isUpdating) return false;
+    setIsUpdating(true);
+    try {
+      const updated = await updateBotInterviewTime(interviewId, dateTime);
+      setCases(prev => prev.map(item => ({
+        ...item,
+        interviews: item.interviews.map(interview => interview.id === interviewId ? { ...interview, ...updated } : interview),
+      })));
+      showSuccess('Время интервью сохранено');
+      return true;
+    } catch (error) {
+      console.error('Ошибка переноса интервью:', error);
+      showError(getErrorMessage(error));
+      return false;
+    } finally {
+      setIsUpdating(false);
+    }
+  };
+
   const breadcrumbItems = [
     { label: 'Главная', path: '/' },
     { label: 'Управление ботом' },
@@ -333,6 +354,8 @@ const BotManagementPage = () => {
             interviews={caseItem.interviews}
             onRemoveCase={() => handleRemoveCase(caseItem.id)}
             onRemoveInterview={(interviewId) => handleRemoveInterview(interviewId, caseItem.id)}
+            onUpdateInterview={handleUpdateInterview}
+            isUpdating={isUpdating}
           />
         ))}
         {cases.length === 0 && (
