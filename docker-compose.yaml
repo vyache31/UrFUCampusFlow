@@ -125,6 +125,24 @@ services:
         condition: service_started
     restart: unless-stopped
 
+  tg_notifications_worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: alpha_bot_notifications
+    env_file:
+      - ./backend/.env
+    command:
+      python -m infrastructure.workers.interview_notification_worker
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-alpha_user}:${POSTGRES_PASSWORD:-password123}@postgres:5432/${POSTGRES_DB:-alpha_db}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
 volumes:
   postgres_data:
   redis_data:

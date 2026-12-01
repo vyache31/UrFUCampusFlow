@@ -256,6 +256,27 @@
   color: #202024;
   font-weight: 500;
   word-break: break-word;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-right: 12px;
+}
+
+.interview-status {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #F4F4F4;
+  font-size: 12px;
+}
+
+.interview-status--in_review { background: #FFF1C2; }
+.interview-status--confirmed { background: #D0DFB9; }
+.interview-status--cancelled { color: #777; }
+
+.interview-datetime a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .interview-datetime {
@@ -272,7 +293,8 @@
   min-width: 0;
 }
 
-.interview-time-form input {
+.interview-time-form input,
+.interview-time-form textarea {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;

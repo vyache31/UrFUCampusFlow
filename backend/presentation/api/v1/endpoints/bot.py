@@ -10,6 +10,7 @@ from presentation.api.schemas.bot_schemas import (
     RecruitmentCuratorCreate,
     InterviewCreate,
     InterviewConfirm,
+    InterviewCancel,
     InterviewResponse,
     InterviewTimeUpdate,
     InterviewSlotResponse
@@ -217,11 +218,12 @@ async def confirm_interview(
 @router.post('/interviews/{interview_id}/cancel', response_model=InterviewResponse)
 async def cancel_interview(
     interview_id: str,
+    schema: InterviewCancel,
     user=Depends(get_current_auth_user),
     service: BotService = Depends(get_bot_service),
 ):
     try:
-        interview = await service.cancel_interview(interview_id)
+        interview = await service.cancel_interview(interview_id, schema)
     except httpx.HTTPError as err:
         raise _outlook_error(err) from err
     if interview is None:

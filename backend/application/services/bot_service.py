@@ -35,6 +35,7 @@ from presentation.api.schemas.bot_schemas import (
     RecruitmentCuratorResponse,
     InterviewCreate,
     InterviewConfirm,
+    InterviewCancel,
     InterviewResponse,
     InterviewTimeUpdate
 )
@@ -404,11 +405,11 @@ class BotService:
 
             now = datetime.now(UTC)
 
-
             task = InterviewNotificationTasks(
                 id=str(uuid.uuid4()),
                 interview_id=interview.id,
                 chat_id=interview.tg_user_id,
+                kind='interview_rescheduled',
                 old_start_at=old_start_time,
                 new_start_at=new_interview_time[0],
                 status='pending',
@@ -484,6 +485,19 @@ class BotService:
 
             interview.event_link = event_link
             interview = await uow.bot_repository.update_interview(interview)
+            now = datetime.now(UTC)
+            await uow.interview_notification_tasks_repository.create(
+                InterviewNotificationTasks(
+                    id=str(uuid.uuid4()),
+                    interview_id=interview.id,
+                    chat_id=interview.tg_user_id,
+                    kind='interview_confirmed',
+                    new_start_at=start_at,
+                    event_link=event_link,
+                    created_at=now,
+                    next_attempt_at=now,
+                )
+            )
             response = InterviewResponse.model_validate(interview)
             await uow.commit()
             return response
@@ -503,13 +517,28 @@ class BotService:
                     raise
             participant.outlook_event_id = None
 
-    async def cancel_interview(self, interview_id: str) -> InterviewResponse | None:
+    async def cancel_interview(self, interview_id: str, schema: InterviewCancel) -> InterviewResponse | None:
         async with self.uow as uow:
             interview = await self._transit_interview_status(uow, interview_id, INTERVIEW_STATUS_CANCELLED)
             if interview is None:
                 return None
+            if interview.date_time is None:
+                raise ConfigurationError('Interview has no start time')
             await self._delete_interview_events(interview)
             interview = await uow.bot_repository.update_interview(interview)
+            now = datetime.now(UTC)
+            await uow.interview_notification_tasks_repository.create(
+                InterviewNotificationTasks(
+                    id=str(uuid.uuid4()),
+                    interview_id=interview.id,
+                    chat_id=interview.tg_user_id,
+                    kind='interview_cancelled',
+                    new_start_at=interview.date_time,
+                    reason=schema.reason,
+                    created_at=now,
+                    next_attempt_at=now,
+                )
+            )
             response = InterviewResponse.model_validate(interview)
             await uow.commit()
             return response

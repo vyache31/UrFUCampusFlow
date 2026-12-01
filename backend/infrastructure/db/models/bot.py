@@ -57,6 +57,10 @@ class InterviewNotificationTasks(Base):
             "status IN ('pending', 'completed', 'failed')",
             name='ck_interview_notification_tasks_status',
         ),
+        CheckConstraint(
+            "kind IN ('interview_rescheduled', 'interview_confirmed', 'interview_cancelled')",
+            name='ck_interview_notification_tasks_kind',
+        ),
         Index('ix_interview_notification_tasks_ready', 'status', 'next_attempt_at'),
     )
 
@@ -65,8 +69,13 @@ class InterviewNotificationTasks(Base):
         ForeignKey('interviews.id', ondelete='CASCADE'), index=True
     )
     chat_id: Mapped[int] = mapped_column(BigInteger)
-    old_start_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    kind: Mapped[str] = mapped_column(
+        default='interview_rescheduled', server_default='interview_rescheduled'
+    )
+    old_start_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     new_start_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    event_link: Mapped[str | None] = mapped_column(nullable=True)
+    reason: Mapped[str | None] = mapped_column(nullable=True)
     status: Mapped[str] = mapped_column(default='pending')
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

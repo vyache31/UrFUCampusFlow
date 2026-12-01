@@ -1,5 +1,6 @@
 from datetime import datetime
-from pydantic import AliasPath, BaseModel, ConfigDict, Field, HttpUrl
+from typing import Annotated
+from pydantic import AliasPath, BaseModel, ConfigDict, Field, HttpUrl, StringConstraints
 
 
 class BotModeUpdate(BaseModel):
@@ -49,6 +50,10 @@ class InterviewTimeUpdate(BaseModel):
 
 class InterviewConfirm(BaseModel):
     event_link: HttpUrl
+
+
+class InterviewCancel(BaseModel):
+    reason: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)]
 
 
 class InterviewCuratorResponse(BaseModel):

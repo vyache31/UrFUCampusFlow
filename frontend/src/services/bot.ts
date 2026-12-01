@@ -25,6 +25,7 @@ export interface BotInterview {
   team_name: string;
   date_time: string | null;
   status_code: 'IN_REVIEW' | 'CONFIRMED' | 'CANCELLED';
+  event_link: string | null;
   created_at: string;
   case_title?: string;
 }
@@ -134,6 +135,16 @@ export const addBotInterview = async (data: {
 
 export const updateBotInterviewTime = async (interviewId: string, dateTime: string): Promise<BotInterview> => {
   const response = await api.patch(`/bot/interviews/${interviewId}/time`, { date_time: dateTime });
+  return response.data;
+};
+
+export const confirmBotInterview = async (interviewId: string, eventLink: string): Promise<BotInterview> => {
+  const response = await api.post(`/bot/interviews/${interviewId}/confirm`, { event_link: eventLink });
+  return response.data;
+};
+
+export const cancelBotInterview = async (interviewId: string, reason: string): Promise<BotInterview> => {
+  const response = await api.post(`/bot/interviews/${interviewId}/cancel`, { reason });
   return response.data;
 };
 

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { updateBotInterviewTime } from '../../services/bot';
+import { cancelBotInterview, confirmBotInterview, updateBotInterviewTime } from '../../services/bot';
 import Header from '../../components/common/Header/Header';
 import Breadcrumb from '../../components/common/Breadcrumb/Breadcrumb';
 import BotCaseCard from '../../components/cases/BotCaseCard/BotCaseCard';
@@ -239,25 +239,36 @@ const BotManagementPage = () => {
     });
   };
 
-  const handleUpdateInterview = async (interviewId: string, dateTime: string): Promise<boolean> => {
+  const saveInterview = async (
+    interviewId: string, request: () => Promise<BotInterview>, message: string,
+  ): Promise<boolean> => {
     if (isUpdating) return false;
     setIsUpdating(true);
     try {
-      const updated = await updateBotInterviewTime(interviewId, dateTime);
+      const updated = await request();
       setCases(prev => prev.map(item => ({
         ...item,
         interviews: item.interviews.map(interview => interview.id === interviewId ? { ...interview, ...updated } : interview),
       })));
-      showSuccess('Время интервью сохранено');
+      showSuccess(message);
       return true;
     } catch (error) {
-      console.error('Ошибка переноса интервью:', error);
+      console.error('Ошибка изменения интервью:', error);
       showError(getErrorMessage(error));
       return false;
     } finally {
       setIsUpdating(false);
     }
   };
+
+  const handleUpdateInterview = (id: string, dateTime: string) =>
+    saveInterview(id, () => updateBotInterviewTime(id, dateTime), 'Время интервью сохранено');
+
+  const handleConfirmInterview = (id: string, eventLink: string) =>
+    saveInterview(id, () => confirmBotInterview(id, eventLink), 'Интервью подтверждено');
+
+  const handleCancelInterview = (id: string, reason: string) =>
+    saveInterview(id, () => cancelBotInterview(id, reason), 'Интервью отменено');
 
   const breadcrumbItems = [
     { label: 'Главная', path: '/' },
@@ -355,6 +366,8 @@ const BotManagementPage = () => {
             onRemoveCase={() => handleRemoveCase(caseItem.id)}
             onRemoveInterview={(interviewId) => handleRemoveInterview(interviewId, caseItem.id)}
             onUpdateInterview={handleUpdateInterview}
+            onConfirmInterview={handleConfirmInterview}
+            onCancelInterview={handleCancelInterview}
             isUpdating={isUpdating}
           />
         ))}
