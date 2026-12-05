@@ -11,6 +11,9 @@ class StudentRepositoryProtocol(Protocol):
     async def get_student_by_id(self, student_id: str) -> Students | None:
         ...
 
+    async def get_by_teamproject_id(self, teamproject_id: str) -> Students | None:
+        ...
+
     async def verify_university(self, university_id: int) -> bool:
         ...
 

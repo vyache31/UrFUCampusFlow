@@ -50,6 +50,7 @@ class Settings(BaseSettings):
     AI_GENERATION_TTL_SECONDS: int = Field(default=120, gt=0)
     AI_SUMMARY_TRIGGER_TOKENS: int = Field(default=3000, gt=0)
     AI_SUMMARY_KEEP_PAIRS: int = Field(default=2, ge=0)
+    TEAMPROJECT_TOKEN_URL: str
 
     model_config = SettingsConfigDict(env_file= BASE_DIR / '.env')
 

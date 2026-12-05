@@ -123,7 +123,7 @@ const TeamsPage = () => {
           <div className="teams-filters-left">
             <TeamStatusFilter currentStatus={statusFilter} onStatusChange={setStatusFilter} />
             <button className="teams-teamproject-button" onClick={() => navigate('/teamproject')}>
-              Загрузить из TeamProject
+              Импорт из TeamProject
             </button>
           </div>
           <TeamBulkActionsBar

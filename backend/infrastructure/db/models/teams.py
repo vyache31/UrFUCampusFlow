@@ -14,6 +14,7 @@ class Students(Base):
     name: Mapped[str]
     university_id: Mapped[int] = mapped_column(ForeignKey("university_info.id"))
     group: Mapped[str] = mapped_column(nullable=True)
+    teamproject_id: Mapped[str | None] = mapped_column(nullable=True, unique=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     updated_at: Mapped[Optional[datetime]] = mapped_column(
         DateTime(timezone=True), nullable=True

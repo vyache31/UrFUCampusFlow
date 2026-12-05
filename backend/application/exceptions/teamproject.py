@@ -6,7 +6,7 @@ class TeamProjectError(ApplicationError):
 
 
 class TeamProjectAuthenticationError(TeamProjectError):
-    """The TeamProject access token is invalid or expired."""
+    """TeamProject rejected the credentials or access token."""
 
 
 class TeamProjectForbiddenError(TeamProjectError):

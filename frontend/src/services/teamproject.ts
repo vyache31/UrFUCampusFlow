@@ -1,5 +1,23 @@
 import api from './api';
 
+export interface TeamProjectImportRequest {
+  username: string;
+  password: string;
+  year: number;
+  term: number;
+  university_id: number;
+}
+
+export interface TeamProjectImportResult {
+  created: number;
+  skipped: number;
+}
+
+export async function importTeamProjectStudents(data: TeamProjectImportRequest, signal: AbortSignal) {
+  const response = await api.post<TeamProjectImportResult>('/teamproject/import/students', data, { signal });
+  return response.data;
+}
+
 export interface TeamProjectInfo {
   id: string;
   instanceNumber: number;

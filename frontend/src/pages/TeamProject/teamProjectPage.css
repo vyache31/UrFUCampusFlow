@@ -9,7 +9,7 @@
 .teamproject-panel { padding: 28px; border-radius: 25px; background: #f4f4f4; }
 .teamproject-form { display: grid; gap: 12px; max-width: 760px; }
 .teamproject-form label { font-weight: 500; }
-.teamproject-form input {
+.teamproject-form input, .teamproject-form select {
   width: 100%;
   min-width: 0;
   padding: 12px 16px;
@@ -19,7 +19,8 @@
   color: #202024;
   font: inherit;
 }
-.teamproject-form input:focus { outline: 2px solid #4e85fc; outline-offset: 2px; }
+.teamproject-form input:focus, .teamproject-form select:focus { outline: 2px solid #4e85fc; outline-offset: 2px; }
+.teamproject-form select { text-overflow: ellipsis; }
 .teamproject-hint { font-size: 13px; line-height: 1.6; color: #62626b; }
 .teamproject-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 .teamproject-button {
@@ -38,6 +39,10 @@
 .teamproject-button:disabled { opacity: 0.55; cursor: not-allowed; }
 .teamproject-error { color: #b42318; line-height: 1.6; }
 .teamproject-results { display: grid; gap: 24px; margin-top: 28px; }
+.teamproject-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.teamproject-summary dt { color: #62626b; line-height: 1.6; }
+.teamproject-summary dd { margin-top: 8px; font-size: 32px; font-weight: 600; }
+.teamproject-results a { color: #3563c6; }
 .teamproject-details { display: grid; grid-template-columns: 170px 1fr; gap: 12px 20px; margin-top: 20px; }
 .teamproject-details dt { color: #62626b; }
 .teamproject-details dd, .teamproject-text p { overflow-wrap: anywhere; white-space: pre-wrap; line-height: 1.6; }
@@ -53,4 +58,5 @@
   .teamproject-details dd { margin-bottom: 10px; }
   .teamproject-page table { min-width: 560px; }
   .teamproject-actions > button { width: 100%; }
+  .teamproject-summary { grid-template-columns: 1fr; }
 }

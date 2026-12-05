@@ -39,6 +39,13 @@ class StudentRepository:
         return university.scalar_one_or_none() is not None
 
 
+    async def get_by_teamproject_id(self, teamproject_id: str) -> Students | None:
+        result = await self.db.execute(
+            select(Students).where(Students.teamproject_id == teamproject_id)
+        )
+        return result.scalar_one_or_none()
+
+
     async def create_student(self, student: Students) -> Students:
         self.db.add(student)
         await self.db.flush()

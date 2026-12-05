@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, SecretStr
 from pydantic.alias_generators import to_camel
 
 
@@ -99,3 +99,29 @@ class TeamProjectDetails(TeamProjectSchema):
 class TeamProjectTeam(TeamProjectSchema):
     customer: Customer
     thematic_groups: list[ThematicGroup]
+
+
+class TeamProjectAuthenticationResponse(BaseModel):
+    access_token: str = Field(min_length=1, pattern=r"^\S+$", repr=False)
+
+
+class TeamProjectCatalogItem(TeamProjectSchema):
+    id: str
+    title: str
+
+class TeamProjectCatalogResponse(TeamProjectSchema):
+    items: list[TeamProjectCatalogItem]
+    total: int
+
+
+class TeamProjectImportResult(BaseModel):
+    created: int = Field(ge=0)
+    skipped: int = Field(ge=0)
+
+
+class TeamProjectImportRequest(BaseModel):
+    username: str = Field(min_length=1, pattern=r"\S", repr=False)
+    password: SecretStr = Field(min_length=1)
+    year: int = Field(ge=1, le=9999)
+    term: int = Field(ge=1, le=2)
+    university_id: int = Field(gt=0)
