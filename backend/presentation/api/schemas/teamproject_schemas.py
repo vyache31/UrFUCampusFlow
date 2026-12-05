@@ -1,6 +1,8 @@
 from pydantic import BaseModel, ConfigDict, Field, SecretStr
 from pydantic.alias_generators import to_camel
 
+from presentation.api.schemas.student import StudentResponse
+
 
 class TeamProjectSchema(BaseModel):
     model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True)
@@ -117,6 +119,7 @@ class TeamProjectCatalogResponse(TeamProjectSchema):
 class TeamProjectImportResult(BaseModel):
     created: int = Field(ge=0)
     skipped: int = Field(ge=0)
+    created_students: list[StudentResponse] = Field(default_factory=list)
 
 
 class TeamProjectImportRequest(BaseModel):

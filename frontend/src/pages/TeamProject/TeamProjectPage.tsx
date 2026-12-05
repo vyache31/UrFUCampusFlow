@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 import Header from '../../components/common/Header/Header';
 import Breadcrumb from '../../components/common/Breadcrumb/Breadcrumb';
+import ImportedStudentsModal from '../../components/Modals/ImportedStudentsModal';
 import { importTeamProjectStudents, type TeamProjectImportResult } from '../../services/teamproject';
 import { getUniversities, type University } from '../../services/universities';
 import './teamProjectPage.css';
@@ -31,6 +32,7 @@ export default function TeamProjectPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState<TeamProjectImportResult | null>(null);
+  const [studentsOpen, setStudentsOpen] = useState(false);
   const request = useRef<AbortController | null>(null);
 
   useEffect(() => () => request.current?.abort(), []);
@@ -47,7 +49,7 @@ export default function TeamProjectPage() {
     return () => { active = false; };
   }, [retry]);
 
-  const clearResult = () => { setError(''); setResult(null); };
+  const clearResult = () => { setError(''); setResult(null); setStudentsOpen(false); };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -139,9 +141,20 @@ export default function TeamProjectPage() {
             <div><dt>Добавлено студентов</dt><dd>{result.created}</dd></div>
             <div><dt>Уже существовали</dt><dd>{result.skipped}</dd></div>
           </dl>
+          <div>
+            <button type="button" className="teamproject-button teamproject-secondary"
+              disabled={result.created_students.length === 0}
+              onClick={() => setStudentsOpen(true)}>
+              Посмотреть созданных студентов ({result.created})
+            </button>
+          </div>
           {result.created + result.skipped === 0 && <p>За выбранный период студенты не найдены.</p>}
           <Link to="/teams">К командам</Link>
         </section>}
+        {studentsOpen && result && <ImportedStudentsModal
+          students={result.created_students}
+          onClose={() => setStudentsOpen(false)}
+        />}
       </main>
     </div>
   );

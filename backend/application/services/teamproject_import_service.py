@@ -5,6 +5,7 @@ from application.exceptions.resources import UniversityNotFoundError
 from application.interfaces.uow.student_uow_protocol import StudentUoWProtocol
 from application.services.teamproject_students_service import TeamProjectStudentsService
 from infrastructure.db.models import Students
+from presentation.api.schemas.student import StudentResponse
 from presentation.api.schemas.teamproject_schemas import TeamProjectImportResult
 
 
@@ -34,6 +35,7 @@ class TeamProjectImportService:
 
         created = 0
         skipped = 0
+        created_students: list[StudentResponse] = []
         async with self.uow as uow:
             repository = uow.student_repository
             if not await repository.verify_university(university_id):
@@ -45,7 +47,7 @@ class TeamProjectImportService:
                     skipped += 1
                     continue
 
-                await repository.create_student(
+                saved_student = await repository.create_student(
                     Students(
                         id=str(uuid.uuid4()),
                         name=student.fullname,
@@ -55,8 +57,11 @@ class TeamProjectImportService:
                         created_at=datetime.now(UTC),
                     )
                 )
+                created_students.append(StudentResponse.model_validate(saved_student))
                 created += 1
 
             await uow.commit()
 
-        return TeamProjectImportResult(created=created, skipped=skipped)
+        return TeamProjectImportResult(
+            created=created, skipped=skipped, created_students=created_students
+        )

@@ -1,0 +1,31 @@
+dialog.imported-students-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 720px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 40px);
+  padding: 0;
+  overflow: auto;
+  color: #202024;
+  font: inherit;
+}
+
+.imported-students-modal::backdrop { background: rgba(0, 0, 0, 0.5); }
+.imported-students-content { padding: 24px; }
+.imported-students-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.imported-students-header h2 { font-size: 20px; line-height: 1.5; }
+.imported-students-header button { flex-shrink: 0; }
+.imported-students-description { margin: 12px 0 20px; color: #62626b; font-size: 14px; line-height: 1.6; }
+.imported-students-list { list-style: none; max-height: 55dvh; overflow-y: auto; display: grid; gap: 10px; }
+.imported-students-item { padding: 16px; border-radius: 20px; background: #f4f4f4; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+.imported-students-name { flex: 1 1 240px; font-size: 16px; font-weight: 500; overflow-wrap: anywhere; }
+.imported-students-group { color: #62626b; font-size: 14px; }
+.imported-students-id { color: #62626b; font-size: 12px; }
+.imported-students-modal button:focus-visible { outline: 2px solid #4e85fc; outline-offset: 3px; }
+
+@media (max-width: 600px) {
+  .imported-students-content { padding: 20px; }
+  .imported-students-header h2 { font-size: 18px; }
+  .imported-students-name { flex-basis: 100%; }
+}

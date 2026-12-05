@@ -1,4 +1,7 @@
 import api from './api';
+import type { Student } from './students';
+
+export type ImportedStudent = Pick<Student, 'id' | 'name'> & { group: string | null };
 
 export interface TeamProjectImportRequest {
   username: string;
@@ -11,6 +14,7 @@ export interface TeamProjectImportRequest {
 export interface TeamProjectImportResult {
   created: number;
   skipped: number;
+  created_students: ImportedStudent[];
 }
 
 export async function importTeamProjectStudents(data: TeamProjectImportRequest, signal: AbortSignal) {
