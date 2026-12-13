@@ -257,7 +257,7 @@ const CasesPage = () => {
   };
 
   const breadcrumbItems = [
-    { label: 'Главная', path: '/' },
+    { label: 'Все кейсы' },
   ];
 
   const hasSelectedCases = selectedCaseIds.length > 0;

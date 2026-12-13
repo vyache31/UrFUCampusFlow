@@ -352,7 +352,7 @@ const TeamViewPage = () => {
   const breadcrumbItems = [
     { label: 'Главная', path: '/' },
     { label: 'Все команды', path: '/teams' },
-    { label: 'Просмотр команды' },
+    { label: team?.name || 'Просмотр команды' },
   ];
 
   if (loading) {

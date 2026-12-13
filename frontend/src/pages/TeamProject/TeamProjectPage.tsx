@@ -62,7 +62,7 @@ export default function TeamProjectPage() {
   return (
     <div className="page-wrapper teamproject-page">
       <Header />
-      <Breadcrumb items={[{ label: 'Главная', path: '/' }, { label: 'Команды', path: '/teams' }, { label: 'TeamProject' }]} />
+      <Breadcrumb items={[{ label: 'Главная', path: '/' }, { label: 'Команды', path: '/teams' }, { label: 'Импорт из TeamProject' }]} />
       <main>
         <h1>Данные из TeamProject</h1>
         <p className="teamproject-description">Загрузите проект и его участников для просмотра. Данные пока не сохраняются в систему.</p>

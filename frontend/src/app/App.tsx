@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import type { ReactElement } from 'react';
 import { ToastProvider } from '../context/ToastContext';
+import { BreadcrumbHistoryProvider } from '../components/common/Breadcrumb/Breadcrumb';
 import DashboardPage from '../pages/Dashboard/DashboardPage';
 import CasesPage from '../pages/Cases/CasesPage';
 import CaseViewPage from '../pages/Cases/CaseViewPage';
@@ -54,11 +55,13 @@ const ROUTES: AppRoute[] = [
 const App = () => (
   <ToastProvider>
     <BrowserRouter>
-      <Routes>
-        {ROUTES.map(({ path, element }) => (
-          <Route key={path} path={path} element={element} />
-        ))}
-      </Routes>
+      <BreadcrumbHistoryProvider>
+        <Routes>
+          {ROUTES.map(({ path, element }) => (
+            <Route key={path} path={path} element={element} />
+          ))}
+        </Routes>
+      </BreadcrumbHistoryProvider>
     </BrowserRouter>
   </ToastProvider>
 );

@@ -460,7 +460,7 @@ const MeetingViewPage = () => {
         { label: 'Главная', path: '/' },
         { label: 'Все команды', path: '/teams' },
         { label: team.name, path: `/teams/${teamId}` },
-        { label: 'Встреча' },
+        { label: editingMeeting ? 'Редактирование встречи' : (meeting?.title || 'Встреча') },
       ]} />
       <div className="meeting-view-header">
         <h1 className="page-title">{editingMeeting ? 'Редактирование встречи' : 'Встреча'}</h1>

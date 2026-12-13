@@ -101,7 +101,7 @@ const TeamsPage = () => {
   };
 
   const breadcrumbItems = [
-    { label: 'Главная', path: '/' },
+    { label: 'Все команды' },
   ];
 
   if (loading) {

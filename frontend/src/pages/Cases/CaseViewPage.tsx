@@ -142,7 +142,7 @@ const CaseViewPage = () => {
   const breadcrumbItems = [
     { label: 'Главная', path: '/' },
     { label: 'Все кейсы', path: '/cases' },
-    { label: 'Просмотр кейса' },
+    { label: caseData?.short_title || caseData?.title || 'Просмотр кейса' },
   ];
 
   if (loading) {

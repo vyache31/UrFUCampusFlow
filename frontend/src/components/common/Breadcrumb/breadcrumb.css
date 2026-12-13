@@ -3,14 +3,41 @@
   margin-bottom: 20px;
 }
 
-.breadcrumb span {
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
   font-size: 14px;
   font-weight: 500;
+}
+
+.breadcrumb a {
   color: #A5A5B0;
-  cursor: pointer;
+  text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.breadcrumb span:hover {
+.breadcrumb a:hover {
   color: #202024;
+}
+
+.breadcrumb-separator {
+  color: #A5A5B0;
+  user-select: none;
+}
+
+.breadcrumb-current {
+  color: #202024;
+  cursor: default;
 }
