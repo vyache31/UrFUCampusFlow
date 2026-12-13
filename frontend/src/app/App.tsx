@@ -20,6 +20,7 @@ import TeamCaseHistoryPage from '../pages/Teams/TeamCaseHistoryPage';
 import MeetingViewPage from '../pages/Teams/MeetingViewPage';
 import MeetingsHistoryPage from '../pages/Teams/MeetingsHistoryPage';
 import TeamProjectPage from '../pages/TeamProject/TeamProjectPage';
+import CaseTeamsHistoryPage from '../pages/Cases/CaseTeamsHistoryPage';
 
 interface AppRoute {
   path: string;
@@ -47,6 +48,7 @@ const ROUTES: AppRoute[] = [
   { path: '/bot-management', element: <BotManagementPage /> },
   { path: '/outlook/callback', element: <OutlookCallbackPage /> },
   { path: '/sso', element: <SSOPage /> },
+  { path: '/cases/:id/history', element: <CaseTeamsHistoryPage /> },
 ];
 
 const App = () => (
