@@ -299,7 +299,6 @@
   }
 }
 
-/* Стили для печати */
 @media print {
   .report-header,
   .download-btn,
@@ -347,4 +346,308 @@
   .section-subtitle {
     color: #666 !important;
   }
+}
+
+.report-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.period-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  background: #F4F4F4;
+  border-radius: 25px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.period-btn span {
+  color: #202024;
+  font-size: 16px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.period-btn svg path {
+  fill: #202024;
+  transition: fill 0.2s ease;
+}
+
+.period-btn:hover {
+  background: #EBEBEB;
+}
+
+.period-btn.active {
+  background: #EDF3FF;
+  border-color: #4E85FC;
+}
+
+.period-btn.active span {
+  color: #4E85FC;
+}
+
+.period-btn.active svg path {
+  fill: #4E85FC;
+}
+
+.report-period-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 24px;
+  background: #F4F4F4;
+  border-radius: 25px;
+}
+
+.report-period-main {
+  color: #202024;
+  font-size: 16px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.report-period-meta {
+  color: #777782;
+  font-size: 13px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.report-filter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.report-filter-title {
+  text-align: center;
+  color: #202024;
+  font-size: 18px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  line-height: 27px;
+}
+
+.report-filter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.report-filter-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.report-filter-section-label {
+  color: #202024;
+  font-size: 15px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.report-filter-hint {
+  color: #A5A5B0;
+  font-size: 13px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.report-period-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.report-period-tab {
+  padding: 8px 18px;
+  background: #F4F4F4;
+  border: 1px solid transparent;
+  border-radius: 25px;
+  color: #202024;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.report-period-tab:hover {
+  background: #EBEBEB;
+}
+
+.report-period-tab.active {
+  background: #F9E27D;
+}
+
+.report-semester-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.report-semester-chip {
+  padding: 8px 16px;
+  background: #F4F4F4;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  color: #202024;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.report-semester-chip:hover {
+  background: #EBEBEB;
+}
+
+.report-semester-chip.active {
+  background: #EDF3FF;
+  border-color: #4E85FC;
+  color: #4E85FC;
+  font-weight: 500;
+}
+.report-dates-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.report-date-field {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #202024;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.report-date-input {
+  font-size: 14px;
+}
+
+.report-filter-list {
+  max-height: 170px;
+}
+
+.report-filter-empty {
+  padding: 14px;
+  background: #F4F4F4;
+  border-radius: 20px;
+  color: #A5A5B0;
+  font-size: 13px;
+  font-family: 'Montserrat', sans-serif;
+  text-align: center;
+}
+
+.report-filter-error {
+  color: #F63333;
+  font-size: 13px;
+  font-family: 'Montserrat', sans-serif;
+  text-align: center;
+}
+
+.report-filter-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.report-select-all-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #4E85FC;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.report-select-all-btn:hover {
+  color: #3563C6;
+}
+
+.report-filter-title-with-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.report-subfilter-toggle {
+  display: inline-flex;
+  background: #F4F4F4;
+  border-radius: 20px;
+  padding: 2px;
+}
+
+.report-subfilter-btn {
+  padding: 4px 12px;
+  border: none;
+  border-radius: 18px;
+  background: transparent;
+  color: #777782;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.report-subfilter-btn.active {
+  background: #FFFFFF;
+  color: #202024;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.case-item-modal.locked {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.case-item-modal.locked:hover {
+  background: #F4F4F4;
+}
+
+.report-item-badge {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 14px;
+  background: #EDF3FF;
+  color: #3563C6;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.report-item-badge.empty {
+  background: #EAEAEA;
+  color: #777782;
+}
+
+.report-item-badge.locked {
+  background: #D0DFB9;
+  color: #202024;
 }
